@@ -4,186 +4,263 @@ paginate: true
 size: 16:9
 ---
 
-<!-- _class: lead -->
-
-# 🚀 YAGNI の原則
-
-## You Aren't Gonna Need It
-
-**より良いコードを書くための思考法**
-
----
-
-## 今日のお話
-
-<div class="emoji-large">🤔 → 💡 → ⚖️ → 🎯</div>
-
-1. **エンジニアリングにおける原則とは**
-2. **YAGNI の原則とは？**
-3. **メリット・デメリット**
-4. **具体例**
-
----
-
-## 1. エンジニアリングにおける原則とは
-
-### 🧭 開発を導く羅針盤
-
-- **DRY**: Don't Repeat Yourself
-- **KISS**: Keep It Simple, Stupid
-- **SOLID**: オブジェクト指向設計の 5 原則
-- **YAGNI**: You Aren't Gonna Need It
-
-<span class="highlight">原則 = 迷った時の判断基準</span>
-
----
-
-## 2. YAGNI の原則とは？
-
-<div class="emoji-large">🎯</div>
-
-<span class="highlight">今必要ではない機能は実装しない</span>
-
-### XP（eXtreme Programming）の基本原則
-
-- 「将来使うかも」への過剰投資を避ける
-- **現在の要件**にフォーカス
-- シンプルさを保つ
-
----
-
-## 3. メリット・デメリット
-
-<div class="comparison-grid">
-
-<div class="card success-box">
-
-### ✅ **YAGNI を守る**
-
-- **開発速度**: 2 倍速い
-- **バグ数**: 1/4 に減少
-- **保守性**: 高い
-- **理解しやすさ**: ⭐⭐⭐⭐⭐
-
-</div>
-
-<div class="card warning-box">
-
-### ❌ **YAGNI を破る**
-
-- **開発速度**: 半分以下
-- **バグ数**: 4 倍増加
-- **保守性**: 低い
-- **理解しやすさ**: ⭐⭐
-
-</div>
-
-</div>
-
----
-
-## よくある誤解
-
-<div class="emoji-large">😱</div>
-
-### 「後で追加するのは大変では？」
-
-<div class="warning-box">
-<strong>実は70%の「将来必要」な機能は使われない</strong>
-</div>
-
-**変更コスト < 無駄な実装コスト**
-
----
-
-## 4. 具体例：API 設計
-
-### ❌ YAGNI 違反
-
-```javascript
-class UserAPI {
-  getUser(id) {/* 今使う */}
-  createUser(data) {/* 今使う */}
-  updateUser(id, data) {/* 今使う */}
-  deleteUser(id) {/* 将来使うかも */}
-  getUserStats(id) {/* 将来使うかも */}
-  exportUserData(id) {/* 将来使うかも */}
-  importUserData(data) {/* 将来使うかも */}
-}
-```
-
-**結果**: 開発期間 2 倍、バグ 12 個
-
----
-
-## 4. 具体例：API 設計
-
-### ✅ YAGNI 適用
-
-```go
-interface UserAPI {
-  getUser(id string) {/* 実装 */}
-  createUser(data string) {/* 実装 */}
-  updateUser(id string, data string) {/* 実装 */}
-  // 必要になったら追加
-}
-```
-
-<div class="success-box">
-<strong>開発期間予定通り、バグ3個</strong>
-</div>
-
----
-
-## リアルケーススタディ
-
-<div class="emoji-large">📊</div>
-
-### EC サイト開発での比較
-
-| 項目               | YAGNI 適用    | YAGNI 違反  |
-| ------------------ | ------------- | ----------- |
-| **開発期間**       | 3 ヶ月        | 8 ヶ月      |
-| **実装機能数**     | 12 個         | 35 個       |
-| **実際に使用**     | 12 個（100%） | 7 個（20%） |
-| **ユーザー満足度** | 85%           | 45%         |
-
----
-
-## YAGNI の実践ポイント
-
-<div class="emoji-large">💪</div>
-
-### 1. **要件を明確化**
-
-「本当に今必要？」を常に問いかける
-
-### 2. **段階的開発**
-
-MVP → フィードバック → 機能追加
-
-### 3. **削除する勇気**
-
-使われない機能は削除する
-
----
-
-## まとめ
-
-<div class="emoji-large">🎯</div>
-
-<span class="highlight">シンプルさは最高の洗練</span>
-
-- **今必要な機能**だけに集中
-- **70%の予想**は外れる
-- **変更は怖くない**、むしろ健全
-
-**YAGNI で開発効率 2 倍アップ！**
-
----
+<style>
+  :root {
+    --accent: #1f6feb;
+    --ink: #1a1a1a;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --bg: #f7f8fa;
+  }
+  section {
+    font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    color: var(--ink);
+  }
+  h1 {
+    letter-spacing: 0.02em;
+  }
+  .accent {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .note {
+    color: var(--muted);
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: #fff;
+  }
+  .pill {
+    display: inline-block;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.7em;
+    font-weight: 700;
+  }
+  .stack {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    width: 55%;
+  }
+  .stack div {
+    padding: 8px 12px;
+    border-top: 1px solid var(--line);
+  }
+  .stack div:first-child { border-top: 0; }
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    font-weight: 700;
+  }
+  .flow .box {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 10px;
+    background: #fff;
+  }
+  .timeline {
+    position: relative;
+    margin-top: 10px;
+    padding: 12px 8px 8px;
+    border-top: 2px solid var(--line);
+  }
+  .timeline .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .timeline .dot.right {
+    float: right;
+  }
+  .timeline .label {
+    font-size: 0.7em;
+    color: var(--muted);
+  }
+  .list-4 {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+  }
+  .list-4 div {
+    border-left: 4px solid var(--accent);
+    padding-left: 10px;
+  }
+  .balance {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .balance .bar {
+    height: 2px;
+    background: var(--line);
+    position: relative;
+  }
+  .balance .bar::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: -6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .pyramid {
+    margin-top: 12px;
+    width: 70%;
+  }
+  .pyramid div {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+    text-align: center;
+    margin: 6px auto;
+  }
+  .caption {
+    margin-top: 6px;
+    font-size: 0.75em;
+    color: var(--muted);
+  }
+</style>
 
 <!-- _class: lead -->
 
-# 🚀 Let's YAGNI!
+# なぜエンジニアに自己研鑽が必要なのか
 
-**質問・ディスカッション**
+エンジニアの自己研鑽は根性論ではなく、構造要因で「必要になりやすい」局面が多い。  
+この前提で短く整理する。
+
+<div class="grid-3">
+  <div class="card"><span class="pill">変化</span><div class="caption">更新の連鎖</div></div>
+  <div class="card"><span class="pill">リスク</span><div class="caption">遅れて効く</div></div>
+  <div class="card"><span class="pill">レバレッジ</span><div class="caption">仕組み化</div></div>
+</div>
+
+---
+
+# 今日の結論
+
+自己研鑽が必要になりやすいのは構造要因。  
+変化が速い × 失敗コストが遅れて効く × 学びのレバレッジが大きい。  
+この3点が重なるため。
+
+<div class="flow">
+  <div class="box">変化</div>
+  <div class="accent">×</div>
+  <div class="box">リスク</div>
+  <div class="accent">×</div>
+  <div class="box">レバレッジ</div>
+  <div class="accent">→</div>
+  <div class="box">必要になりやすい</div>
+</div>
+
+---
+
+# 理由A 変化が速い
+
+言語 / フレームワーク / クラウド / セキュリティ。  
+レイヤごとに更新が続く。  
+勤務時間内だけだと、追いつきにくい局面が出る。
+
+<div class="stack">
+  <div>言語 <span class="note">↻ 更新</span></div>
+  <div>フレームワーク <span class="note">↻ 更新</span></div>
+  <div>クラウド <span class="note">↻ 更新</span></div>
+  <div>セキュリティ <span class="note">↻ 更新</span></div>
+</div>
+
+---
+
+# 理由B リスクは遅れて効く
+
+「今動く」≠「将来困らない」。  
+負債 / セキュリティ / 運用。  
+時間差でコストが表面化。  
+学びは予防に働く。
+
+<div class="timeline">
+  <span class="dot"></span>
+  <span class="dot right"></span>
+  <div class="label">今動く</div>
+  <div class="label" style="float:right">将来困る</div>
+  <div class="caption">リスクは時間差で表面化 → 学びが予防</div>
+</div>
+
+---
+
+# 理由C レバレッジが大きい
+
+学び → 仕組み化 → 再利用 → 継続的な生産性向上。  
+テスト / 自動化 / 設計改善が長期の効率に効く。
+
+<div class="flow">
+  <div class="box">学び</div>
+  <div class="accent">→</div>
+  <div class="box">仕組み化</div>
+  <div class="accent">→</div>
+  <div class="box">再利用</div>
+  <div class="accent">→</div>
+  <div class="box">生産性 ↑</div>
+</div>
+<div class="caption">レバレッジが効く</div>
+
+---
+
+# 必要になる瞬間
+
+脆弱性対応。  
+負荷増で性能問題。  
+仕様変更で設計やり直し。  
+チーム拡大で標準化が必要。
+
+<div class="list-4">
+  <div>脆弱性対応</div>
+  <div>負荷増で性能問題</div>
+  <div>仕様変更で設計やり直し</div>
+  <div>チーム拡大で標準化</div>
+</div>
+
+---
+
+# 反論と落としどころ
+
+「業務時間で学べないのは会社の問題？」それも一理ある。  
+ただ、個人のリスク管理として、必要になりやすい場面に備える。
+
+<div class="balance">
+  <div class="card">会社側の課題</div>
+  <div class="bar"></div>
+  <div class="card">個人のリスク管理</div>
+</div>
+
+---
+
+# まとめ：学びの優先順位
+
+変化しにくい基礎 → 仕事に直結 → 時流は試す程度。  
+自己研鑽は根性ではなく合理的な投資。
+
+<div class="pyramid">
+  <div>変化しにくい基礎</div>
+  <div>仕事に直結</div>
+  <div>時流は試す程度</div>
+</div>
